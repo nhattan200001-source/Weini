@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINI WED</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        darkRed: '#8B0000',
+                        cream: '#FFF8E1'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                background: rgba(255, 248, 225, 0.15);
+                backdrop-filter: blur(16px);
+                border: 1px solid rgba(212, 175, 55, 0.3);
+            }
+            .gold-gradient {
+                background: linear-gradient(135deg, #8B0000, #D4AF37);
+            }
+            .bg-tet {
+                background: linear-gradient(135deg, #2c0a0a, #5a0f0f, #8B0000);
+            }
+        }
+    </style>
+</head>
+<body class="bg-tet min-h-screen text-cream">
+    <!-- Thanh điều hướng -->
+    <nav class="glass sticky top-0 z-50 py-4 px-6">
+        <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gold">MINI WED</h1>
+            <div class="flex gap-4">
+                <button onclick="showTab('home')" class="text-gold"><i class="fa fa-home text-xl"></i></button>
+                <button onclick="showTab('chat')" class="text-cream/70"><i class="fa fa-comments text-xl"></i></button>
+                <button onclick="showTab('settings')" class="text-cream/70"><i class="fa fa-cog text-xl"></i></button>
+                <a href="https://zalo.me" target="_blank" class="text-cream/70"><i class="fa fa-whatsapp text-xl"></i></a>
+                <a href="https://facebook.com" target="_blank" class="text-cream/70"><i class="fa fa-facebook text-xl"></i></a>
+                <button onclick="thoatWeb()" class="text-cream/70"><i class="fa fa-sign-out text-xl"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Trang Chủ -->
+    <section id="home" class="py-10 px-6 max-w-6xl mx-auto">
+        <div class="glass rounded-3xl p-6 mb-10">
+            <h2 class="text-xl text-gold mb-4 text-center">➕ Thêm Sản Phẩm Mới</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block mb-2 text-sm">Tên sản phẩm</label>
+                    <input id="tenSp" type="text" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-gold/30 text-white" placeholder="Nhập tên sản phẩm">
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm">Giá sản phẩm</label>
+                    <input id="giaSp" type="text" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-gold/30 text-white" placeholder="Nhập giá">
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm">Chọn ảnh từ máy</label>
+                    <input id="fileAnhSp" type="file" accept="image/*" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-gold/30 text-white">
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm">Note / Mô tả</label>
+                    <input id="noteSp" type="text" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-gold/30 text-white" placeholder="Nhập note">
+                </div>
+            </div>
+            <button onclick="themSanPham()" class="w-full mt-6 py-4 rounded-xl gold-gradient font-bold text-white">
+                <i class="fa fa-plus mr-2"></i>THÊM & LƯU
+            </button>
+            <p id="camOn" class="hidden text-center mt-4 text-gold text-lg">🙏 Cảm ơn Quý Khách!</p>
+        </div>
+
+        <h2 class="text-2xl text-gold mb-6 text-center">📦 Danh Sách Sản Phẩm</h2>
+        <div id="danhSach" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Trang Nhắn Tin -->
+    <section id="chat" class="hidden py-10 px-6 max-w-4xl mx-auto">
+        <div class="glass rounded-3xl p-6">
+            <h2 class="text-xl text-gold mb-4 text-center">💬 Nhắn Tin Phản Hồi</h2>
+            <div id="khungTin" class="h-72 bg-white/5 rounded-xl p-4 mb-4 overflow-y-auto"></div>
+            <div class="flex gap-3">
+                <input id="tinNhan" type="text" class="flex-1 px-4 py-3 rounded-xl bg-white/10 border border-gold/30 text-white" placeholder="Nhập tin nhắn...">
+                <button onclick="guiTin()" class="px-5 py-3 rounded-xl gold-gradient font-bold text-white"><i class="fa fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trang Cài Đặt -->
+    <section id="settings" class="hidden py-10 px-6 max-w-4xl mx-auto">
+        <div class="glass rounded-3xl p-6">
+            <h2 class="text-xl text-gold mb-4 text-center">⚙️ Cài Đặt Trang Web</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block mb-2 text-sm">Tên Website</label>
+                    <input id="tenWeb" type="text" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-gold/30 text-white" placeholder="MINI WED">
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm">Chọn hình nền từ máy</label>
+                    <input id="fileHinhNen" type="file" accept="image/*" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-gold/30 text-white">
+                </div>
+                <button onclick="luuCaiDat()" class="w-full py-4 rounded-xl gold-gradient font-bold text-white">💾 Lưu Cài Đặt</button>
+                <button onclick="taiDuLieu()" class="w-full py-4 rounded-xl bg-white/20 font-bold text-white">📥 Tải & Xem File Đã Lưu</button>
+            </div>
+        </div>
+    </section>
+
+<script>
+    let sanPhamArr = JSON.parse(localStorage.getItem('miniwed_sp')) || [];
+    let tinArr = JSON.parse(localStorage.getItem('miniwed_chat')) || [];
+
+    function showTab(tab) {
+        document.getElementById('home').classList.add('hidden');
+        document.getElementById('chat').classList.add('hidden');
+        document.getElementById('settings').classList.add('hidden');
+        document.getElementById(tab).classList.remove('hidden');
+    }
+
+    function luuDuLieu() {
+        localStorage.setItem('miniwed_sp', JSON.stringify(sanPhamArr));
+        localStorage.setItem('miniwed_chat', JSON.stringify(tinArr));
+    }
+
+    function themSanPham() {
+        const ten = document.getElementById('tenSp').value.trim();
+        const gia = document.getElementById('giaSp').value.trim();
+        const note = document.getElementById('noteSp').value.trim();
+        const fileInput = document.getElementById('fileAnhSp');
+
+        if (!ten) {
+            alert('Vui lòng nhập tên sản phẩm!');
+            return;
+        }
+
+        const sp = {
+            id: Date.now(),
+            ten: ten,
+            gia: gia,
+            note: note,
+            anh: '',
+            daThanhToan: false
+        };
+
+        if(fileInput.files[0]){
+            const reader = new FileReader();
+            reader.onload = function(e){
+                sp.anh = e.target.result;
+                sanPhamArr.push(sp);
+                luuDuLieu();
+                renderSanPham();
+                hienCamOn();
+            }
+            reader.readAsDataURL(fileInput.files[0]);
+        }else{
+            sanPhamArr.push(sp);
+            luuDuLieu();
+            renderSanPham();
+            hienCamOn();
+        }
+
+        document.getElementById('tenSp').value = '';
+        document.getElementById('giaSp').value = '';
+        document.getElementById('noteSp').value = '';
+        document.getElementById('fileAnhSp').value = '';
+    }
+
+    function hienCamOn(){
+        document.getElementById('camOn').classList.remove('hidden');
+        setTimeout(()=>{ document.getElementById('camOn').classList.add('hidden'); }, 2500);
+    }
+
+    function thanhToan(id){
+        sanPhamArr = sanPhamArr.map(i => i.id === id ? {...i, daThanhToan: true} : i);
+        luuDuLieu();
+        renderSanPham();
+    }
+
+    function xoaSanPham(id) {
+        const sp = sanPhamArr.find(i => i.id === id);
+        if(sp && !sp.daThanhToan){
+            alert('❌ Chưa thể xóa! Sản phẩm này chưa được thanh toán!');
+            return;
+        }
+        sanPhamArr = sanPhamArr.filter(i => i.id !== id);
+        luuDuLieu();
+        renderSanPham();
+    }
+
+    function renderSanPham() {
+        const container = document.getElementById('danhSach');
+        container.innerHTML = '';
+        sanPhamArr.forEach(sp => {
+            container.innerHTML += `
+            <div class="glass rounded-2xl overflow-hidden">
+                <div class="h-52 bg-white/10 flex items-center justify-center">
+                    ${sp.anh ? `<img src="${sp.anh}" class="h-full w-full object-cover">` : `<i class="fa fa-image text-6xl text-gold/40"></i>`}
+                </div>
+                <div class="p-5">
+                    <h3 class="text-xl text-gold mb-2">${sp.ten}</h3>
+                    <p class="text-cream mb-1">💰 ${sp.gia || 'Chưa cập nhật giá'}</p>
+                    <p class="text-sm text-cream/70 mb-2">📝 ${sp.note || 'Không có note'}</p>
+                    <p class="text-sm mb-4 ${sp.daThanhToan ? 'text-green-400' : 'text-red-400'}">${sp.daThanhToan ? '✅ Đã thanh toán' : '⏳ Chưa thanh toán'}</p>
+                    <div class="flex gap-3">
+                        <button onclick="thanhToan(${sp.id})" class="flex-1 py-3 rounded-xl gold-gradient font-bold text-white">
+                            <i class="fa fa-credit-card mr-2"></i>Thanh Toán
+                        </button>
+                        <button onclick="xoaSanPham(${sp.id})" class="flex-1 py-3 rounded-xl bg-darkRed/60 hover:bg-darkRed">
+                            <i class="fa fa-trash mr-2"></i>Xóa
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        })
+    }
+
+    function guiTin() {
+        const noiDung = document.getElementById('tinNhan').value.trim();
+        if (!noiDung) return;
+        tinArr.push({ id: Date.now(), noiDung });
+        luuDuLieu();
+        renderChat();
+        document.getElementById('tinNhan').value = '';
+    }
+
+    function renderChat() {
+        const khung = document.getElementById('khungTin');
+        khung.innerHTML = '';
+        tinArr.forEach(tin => {
+            khung.innerHTML += `<div class="bg-white/10 p-3 rounded-xl mb-3">${tin.noiDung}</div>`;
+        })
+        khung.scrollTop = khung.scrollHeight;
+    }
+
+    function luuCaiDat() {
+        alert('✅ Đã lưu cài đặt trang web!');
+    }
+
+    function taiDuLieu(){
+        const data = JSON.stringify({sanPhamArr, tinArr}, null, 2);
+        const blob = new Blob([data], {type: "application/json"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "miniwed_data.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        alert('📥 File dữ liệu đã được tải về máy!');
+    }
+
+    function thoatWeb(){
+        if(confirm('Bạn có chắc muốn thoát trang web?')){
+            window.close();
+        }
+    }
+
+    renderSanPham();
+    renderChat();
+</script>
+</body>
+</html>
